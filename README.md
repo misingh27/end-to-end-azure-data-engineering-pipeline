@@ -56,7 +56,7 @@ An end-to-end cloud data engineering pipeline built on Microsoft Azure using the
 
 ## Business Intelligence & Key Insights
 
-[Download Packaged Tableau Workbook (.twbx)](Tableau/Sales_Analytics.twbx?raw=true)
+Refer (Tableau/Sales_Analytics.twbx) for full Live Dashboard View
 
 Key Business Insights Delivered:
 1. Sales Acceleration: Identified an inflection point where monthly order volume surged significantly, expanding from early baseline levels to over 8,000+ units per month.
