@@ -1,0 +1,2315 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20261.26.0512.1636                               -->
+<workbook original-version='18.1' source-build='2026.1.2 (20261.26.0512.1636)' source-platform='mac' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AccessibleZoneTabOrder />
+    <AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <_.fcp.VConnDownstreamExtractsWithWarnings.true...VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='Fact_Sales+' inline='true' name='federated.0sxrvqr0shkk3d1fym9z311cbrew' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='Fact_Sales' name='textscan.06vdslr1r7rgiw1dn29450nczwr1'>
+            <connection class='textscan' directory='/Users/kushagrashukla/Downloads' filename='Fact_Sales.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation type='collection'>
+          <relation connection='textscan.06vdslr1r7rgiw1dn29450nczwr1' name='Fact_Sales.csv' table='[Fact_Sales#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en_IN' separator=','>
+              <column datatype='date' name='OrderDate' ordinal='0' />
+              <column datatype='datetime' name='StockDate' ordinal='1' />
+              <column datatype='string' name='OrderNumber' ordinal='2' />
+              <column datatype='integer' name='ProductKey' ordinal='3' />
+              <column datatype='integer' name='CustomerKey' ordinal='4' />
+              <column datatype='integer' name='SalesTerritoryKey' ordinal='5' />
+              <column datatype='integer' name='OrderLineItem' ordinal='6' />
+              <column datatype='integer' name='OrderQuantity' ordinal='7' />
+            </columns>
+          </relation>
+          <relation connection='textscan.06vdslr1r7rgiw1dn29450nczwr1' name='Dim_Calendar.csv' table='[Dim_Calendar#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en_IN' separator=','>
+              <column datatype='date' name='Date' ordinal='0' />
+              <column datatype='integer' name='Month' ordinal='1' />
+              <column datatype='integer' name='Year' ordinal='2' />
+              <column datatype='string' name='MonthName' ordinal='3' />
+              <column datatype='integer' name='Quarter' ordinal='4' />
+              <column datatype='integer' name='DayOfWeek' ordinal='5' />
+              <column datatype='string' name='DayName' ordinal='6' />
+            </columns>
+          </relation>
+          <relation connection='textscan.06vdslr1r7rgiw1dn29450nczwr1' name='Dim_Customer.csv' table='[Dim_Customer#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en_IN' separator=','>
+              <column datatype='integer' name='CustomerKey' ordinal='0' />
+              <column datatype='string' name='Prefix' ordinal='1' />
+              <column datatype='string' name='FirstName' ordinal='2' />
+              <column datatype='string' name='LastName' ordinal='3' />
+              <column datatype='string' name='FullName' ordinal='4' />
+              <column datatype='date' name='BirthDate' ordinal='5' />
+              <column datatype='string' name='MaritalStatus' ordinal='6' />
+              <column datatype='string' name='Gender' ordinal='7' />
+              <column datatype='string' name='EmailAddress' ordinal='8' />
+              <column datatype='string' name='AnnualIncome' ordinal='9' />
+              <column datatype='integer' name='TotalChildren' ordinal='10' />
+              <column datatype='string' name='EducationLevel' ordinal='11' />
+              <column datatype='string' name='Occupation' ordinal='12' />
+              <column datatype='string' name='HomeOwner' ordinal='13' />
+            </columns>
+          </relation>
+          <relation connection='textscan.06vdslr1r7rgiw1dn29450nczwr1' name='Dim_Territories.csv' table='[Dim_Territories#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en_IN' separator=','>
+              <column datatype='integer' name='SalesTerritoryKey' ordinal='0' />
+              <column datatype='string' name='Region' ordinal='1' />
+              <column datatype='string' name='Country' ordinal='2' />
+              <column datatype='string' name='Continent' ordinal='3' />
+            </columns>
+          </relation>
+          <relation connection='textscan.06vdslr1r7rgiw1dn29450nczwr1' name='Dim_product.csv' table='[Dim_product#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en_IN' separator=','>
+              <column datatype='integer' name='ProductKey' ordinal='0' />
+              <column datatype='string' name='ProductSKU' ordinal='1' />
+              <column datatype='string' name='ProductName' ordinal='2' />
+              <column datatype='string' name='ModelName' ordinal='3' />
+              <column datatype='string' name='ProductDescription' ordinal='4' />
+              <column datatype='string' name='ProductColor' ordinal='5' />
+              <column datatype='string' name='ProductSize' ordinal='6' />
+              <column datatype='string' name='ProductStyle' ordinal='7' />
+              <column datatype='real' name='ProductCost' ordinal='8' />
+              <column datatype='real' name='ProductPrice' ordinal='9' />
+              <column datatype='string' name='SubcategoryName' ordinal='10' />
+              <column datatype='string' name='F12' ordinal='11' />
+            </columns>
+          </relation>
+          <relation connection='textscan.06vdslr1r7rgiw1dn29450nczwr1' name='Fact_Returns.csv' table='[Fact_Returns#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en_IN' separator=','>
+              <column datatype='date' name='ReturnDate' ordinal='0' />
+              <column datatype='integer' name='SalesTerritoryKey' ordinal='1' />
+              <column datatype='integer' name='ProductKey' ordinal='2' />
+              <column datatype='integer' name='ReturnQuantity' ordinal='3' />
+            </columns>
+          </relation>
+        </relation>
+        <cols>
+          <map key='[AnnualIncome]' value='[Dim_Customer.csv].[AnnualIncome]' />
+          <map key='[BirthDate]' value='[Dim_Customer.csv].[BirthDate]' />
+          <map key='[Continent]' value='[Dim_Territories.csv].[Continent]' />
+          <map key='[Country]' value='[Dim_Territories.csv].[Country]' />
+          <map key='[CustomerKey (Dim_Customer.csv)]' value='[Dim_Customer.csv].[CustomerKey]' />
+          <map key='[CustomerKey]' value='[Fact_Sales.csv].[CustomerKey]' />
+          <map key='[Date]' value='[Dim_Calendar.csv].[Date]' />
+          <map key='[DayName]' value='[Dim_Calendar.csv].[DayName]' />
+          <map key='[DayOfWeek]' value='[Dim_Calendar.csv].[DayOfWeek]' />
+          <map key='[EducationLevel]' value='[Dim_Customer.csv].[EducationLevel]' />
+          <map key='[EmailAddress]' value='[Dim_Customer.csv].[EmailAddress]' />
+          <map key='[F12]' value='[Dim_product.csv].[F12]' />
+          <map key='[FirstName]' value='[Dim_Customer.csv].[FirstName]' />
+          <map key='[FullName]' value='[Dim_Customer.csv].[FullName]' />
+          <map key='[Gender]' value='[Dim_Customer.csv].[Gender]' />
+          <map key='[HomeOwner]' value='[Dim_Customer.csv].[HomeOwner]' />
+          <map key='[LastName]' value='[Dim_Customer.csv].[LastName]' />
+          <map key='[MaritalStatus]' value='[Dim_Customer.csv].[MaritalStatus]' />
+          <map key='[ModelName]' value='[Dim_product.csv].[ModelName]' />
+          <map key='[MonthName]' value='[Dim_Calendar.csv].[MonthName]' />
+          <map key='[Month]' value='[Dim_Calendar.csv].[Month]' />
+          <map key='[Occupation]' value='[Dim_Customer.csv].[Occupation]' />
+          <map key='[OrderDate]' value='[Fact_Sales.csv].[OrderDate]' />
+          <map key='[OrderLineItem]' value='[Fact_Sales.csv].[OrderLineItem]' />
+          <map key='[OrderNumber]' value='[Fact_Sales.csv].[OrderNumber]' />
+          <map key='[OrderQuantity]' value='[Fact_Sales.csv].[OrderQuantity]' />
+          <map key='[Prefix]' value='[Dim_Customer.csv].[Prefix]' />
+          <map key='[ProductColor]' value='[Dim_product.csv].[ProductColor]' />
+          <map key='[ProductCost]' value='[Dim_product.csv].[ProductCost]' />
+          <map key='[ProductDescription]' value='[Dim_product.csv].[ProductDescription]' />
+          <map key='[ProductKey (Dim_product.csv)]' value='[Dim_product.csv].[ProductKey]' />
+          <map key='[ProductKey (Fact_Returns.csv)]' value='[Fact_Returns.csv].[ProductKey]' />
+          <map key='[ProductKey]' value='[Fact_Sales.csv].[ProductKey]' />
+          <map key='[ProductName]' value='[Dim_product.csv].[ProductName]' />
+          <map key='[ProductPrice]' value='[Dim_product.csv].[ProductPrice]' />
+          <map key='[ProductSKU]' value='[Dim_product.csv].[ProductSKU]' />
+          <map key='[ProductSize]' value='[Dim_product.csv].[ProductSize]' />
+          <map key='[ProductStyle]' value='[Dim_product.csv].[ProductStyle]' />
+          <map key='[Quarter]' value='[Dim_Calendar.csv].[Quarter]' />
+          <map key='[Region]' value='[Dim_Territories.csv].[Region]' />
+          <map key='[ReturnDate]' value='[Fact_Returns.csv].[ReturnDate]' />
+          <map key='[ReturnQuantity]' value='[Fact_Returns.csv].[ReturnQuantity]' />
+          <map key='[SalesTerritoryKey (Dim_Territories.csv)]' value='[Dim_Territories.csv].[SalesTerritoryKey]' />
+          <map key='[SalesTerritoryKey (Fact_Returns.csv)]' value='[Fact_Returns.csv].[SalesTerritoryKey]' />
+          <map key='[SalesTerritoryKey]' value='[Fact_Sales.csv].[SalesTerritoryKey]' />
+          <map key='[StockDate]' value='[Fact_Sales.csv].[StockDate]' />
+          <map key='[SubcategoryName]' value='[Dim_product.csv].[SubcategoryName]' />
+          <map key='[TotalChildren]' value='[Dim_Customer.csv].[TotalChildren]' />
+          <map key='[Year]' value='[Dim_Calendar.csv].[Year]' />
+        </cols>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Fact_Sales.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;₹&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_IN&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Dim_Calendar.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;₹&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_IN&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Dim_Customer.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;₹&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_IN&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Dim_Territories.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;₹&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_IN&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Dim_product.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;₹&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_IN&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Fact_Returns.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;₹&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_IN&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>OrderDate</remote-name>
+            <remote-type>133</remote-type>
+            <local-name>[OrderDate]</local-name>
+            <parent-name>[Fact_Sales.csv]</parent-name>
+            <remote-alias>OrderDate</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>StockDate</remote-name>
+            <remote-type>135</remote-type>
+            <local-name>[StockDate]</local-name>
+            <parent-name>[Fact_Sales.csv]</parent-name>
+            <remote-alias>StockDate</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>OrderNumber</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[OrderNumber]</local-name>
+            <parent-name>[Fact_Sales.csv]</parent-name>
+            <remote-alias>OrderNumber</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ProductKey</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[ProductKey]</local-name>
+            <parent-name>[Fact_Sales.csv]</parent-name>
+            <remote-alias>ProductKey</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CustomerKey</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[CustomerKey]</local-name>
+            <parent-name>[Fact_Sales.csv]</parent-name>
+            <remote-alias>CustomerKey</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SalesTerritoryKey</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[SalesTerritoryKey]</local-name>
+            <parent-name>[Fact_Sales.csv]</parent-name>
+            <remote-alias>SalesTerritoryKey</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>OrderLineItem</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[OrderLineItem]</local-name>
+            <parent-name>[Fact_Sales.csv]</parent-name>
+            <remote-alias>OrderLineItem</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>OrderQuantity</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[OrderQuantity]</local-name>
+            <parent-name>[Fact_Sales.csv]</parent-name>
+            <remote-alias>OrderQuantity</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Date</remote-name>
+            <remote-type>133</remote-type>
+            <local-name>[Date]</local-name>
+            <parent-name>[Dim_Calendar.csv]</parent-name>
+            <remote-alias>Date</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Month</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Month]</local-name>
+            <parent-name>[Dim_Calendar.csv]</parent-name>
+            <remote-alias>Month</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Year</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Year]</local-name>
+            <parent-name>[Dim_Calendar.csv]</parent-name>
+            <remote-alias>Year</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>MonthName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[MonthName]</local-name>
+            <parent-name>[Dim_Calendar.csv]</parent-name>
+            <remote-alias>MonthName</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Quarter</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Quarter]</local-name>
+            <parent-name>[Dim_Calendar.csv]</parent-name>
+            <remote-alias>Quarter</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DayOfWeek</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[DayOfWeek]</local-name>
+            <parent-name>[Dim_Calendar.csv]</parent-name>
+            <remote-alias>DayOfWeek</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>DayName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[DayName]</local-name>
+            <parent-name>[Dim_Calendar.csv]</parent-name>
+            <remote-alias>DayName</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>CustomerKey</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[CustomerKey (Dim_Customer.csv)]</local-name>
+            <parent-name>[Dim_Customer.csv]</parent-name>
+            <remote-alias>CustomerKey</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Prefix</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Prefix]</local-name>
+            <parent-name>[Dim_Customer.csv]</parent-name>
+            <remote-alias>Prefix</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FirstName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[FirstName]</local-name>
+            <parent-name>[Dim_Customer.csv]</parent-name>
+            <remote-alias>FirstName</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>LastName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[LastName]</local-name>
+            <parent-name>[Dim_Customer.csv]</parent-name>
+            <remote-alias>LastName</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>FullName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[FullName]</local-name>
+            <parent-name>[Dim_Customer.csv]</parent-name>
+            <remote-alias>FullName</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>BirthDate</remote-name>
+            <remote-type>133</remote-type>
+            <local-name>[BirthDate]</local-name>
+            <parent-name>[Dim_Customer.csv]</parent-name>
+            <remote-alias>BirthDate</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>MaritalStatus</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[MaritalStatus]</local-name>
+            <parent-name>[Dim_Customer.csv]</parent-name>
+            <remote-alias>MaritalStatus</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Gender</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Gender]</local-name>
+            <parent-name>[Dim_Customer.csv]</parent-name>
+            <remote-alias>Gender</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>EmailAddress</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[EmailAddress]</local-name>
+            <parent-name>[Dim_Customer.csv]</parent-name>
+            <remote-alias>EmailAddress</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>AnnualIncome</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[AnnualIncome]</local-name>
+            <parent-name>[Dim_Customer.csv]</parent-name>
+            <remote-alias>AnnualIncome</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>TotalChildren</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[TotalChildren]</local-name>
+            <parent-name>[Dim_Customer.csv]</parent-name>
+            <remote-alias>TotalChildren</remote-alias>
+            <ordinal>25</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>EducationLevel</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[EducationLevel]</local-name>
+            <parent-name>[Dim_Customer.csv]</parent-name>
+            <remote-alias>EducationLevel</remote-alias>
+            <ordinal>26</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Occupation</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Occupation]</local-name>
+            <parent-name>[Dim_Customer.csv]</parent-name>
+            <remote-alias>Occupation</remote-alias>
+            <ordinal>27</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>HomeOwner</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[HomeOwner]</local-name>
+            <parent-name>[Dim_Customer.csv]</parent-name>
+            <remote-alias>HomeOwner</remote-alias>
+            <ordinal>28</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SalesTerritoryKey</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[SalesTerritoryKey (Dim_Territories.csv)]</local-name>
+            <parent-name>[Dim_Territories.csv]</parent-name>
+            <remote-alias>SalesTerritoryKey</remote-alias>
+            <ordinal>29</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Region</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Region]</local-name>
+            <parent-name>[Dim_Territories.csv]</parent-name>
+            <remote-alias>Region</remote-alias>
+            <ordinal>30</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Country</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Country]</local-name>
+            <parent-name>[Dim_Territories.csv]</parent-name>
+            <remote-alias>Country</remote-alias>
+            <ordinal>31</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Continent</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Continent]</local-name>
+            <parent-name>[Dim_Territories.csv]</parent-name>
+            <remote-alias>Continent</remote-alias>
+            <ordinal>32</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ProductKey</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[ProductKey (Dim_product.csv)]</local-name>
+            <parent-name>[Dim_product.csv]</parent-name>
+            <remote-alias>ProductKey</remote-alias>
+            <ordinal>33</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ProductSKU</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ProductSKU]</local-name>
+            <parent-name>[Dim_product.csv]</parent-name>
+            <remote-alias>ProductSKU</remote-alias>
+            <ordinal>34</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ProductName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ProductName]</local-name>
+            <parent-name>[Dim_product.csv]</parent-name>
+            <remote-alias>ProductName</remote-alias>
+            <ordinal>35</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ModelName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ModelName]</local-name>
+            <parent-name>[Dim_product.csv]</parent-name>
+            <remote-alias>ModelName</remote-alias>
+            <ordinal>36</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ProductDescription</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ProductDescription]</local-name>
+            <parent-name>[Dim_product.csv]</parent-name>
+            <remote-alias>ProductDescription</remote-alias>
+            <ordinal>37</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ProductColor</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ProductColor]</local-name>
+            <parent-name>[Dim_product.csv]</parent-name>
+            <remote-alias>ProductColor</remote-alias>
+            <ordinal>38</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ProductSize</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ProductSize]</local-name>
+            <parent-name>[Dim_product.csv]</parent-name>
+            <remote-alias>ProductSize</remote-alias>
+            <ordinal>39</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ProductStyle</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ProductStyle]</local-name>
+            <parent-name>[Dim_product.csv]</parent-name>
+            <remote-alias>ProductStyle</remote-alias>
+            <ordinal>40</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ProductCost</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[ProductCost]</local-name>
+            <parent-name>[Dim_product.csv]</parent-name>
+            <remote-alias>ProductCost</remote-alias>
+            <ordinal>41</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ProductPrice</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[ProductPrice]</local-name>
+            <parent-name>[Dim_product.csv]</parent-name>
+            <remote-alias>ProductPrice</remote-alias>
+            <ordinal>42</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SubcategoryName</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[SubcategoryName]</local-name>
+            <parent-name>[Dim_product.csv]</parent-name>
+            <remote-alias>SubcategoryName</remote-alias>
+            <ordinal>43</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>F12</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[F12]</local-name>
+            <parent-name>[Dim_product.csv]</parent-name>
+            <remote-alias>F12</remote-alias>
+            <ordinal>44</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ReturnDate</remote-name>
+            <remote-type>133</remote-type>
+            <local-name>[ReturnDate]</local-name>
+            <parent-name>[Fact_Returns.csv]</parent-name>
+            <remote-alias>ReturnDate</remote-alias>
+            <ordinal>45</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>SalesTerritoryKey</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[SalesTerritoryKey (Fact_Returns.csv)]</local-name>
+            <parent-name>[Fact_Returns.csv]</parent-name>
+            <remote-alias>SalesTerritoryKey</remote-alias>
+            <ordinal>46</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ProductKey</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[ProductKey (Fact_Returns.csv)]</local-name>
+            <parent-name>[Fact_Returns.csv]</parent-name>
+            <remote-alias>ProductKey</remote-alias>
+            <ordinal>47</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ReturnQuantity</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[ReturnQuantity]</local-name>
+            <parent-name>[Fact_Returns.csv]</parent-name>
+            <remote-alias>ReturnQuantity</remote-alias>
+            <ordinal>48</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Annual Income' datatype='string' name='[AnnualIncome]' role='dimension' type='nominal' />
+      <column caption='Birth Date' datatype='date' name='[BirthDate]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[Country]' role='dimension' semantic-role='[Country].[ISO3166_2]' type='nominal' />
+      <column caption='CustomerKey (Dim Customer.csv)' datatype='integer' name='[CustomerKey (Dim_Customer.csv)]' role='dimension' type='ordinal' />
+      <column caption='Customer Key' datatype='integer' name='[CustomerKey]' role='dimension' type='ordinal' />
+      <column caption='Day Name' datatype='string' name='[DayName]' role='dimension' type='nominal' />
+      <column caption='Day Of Week' datatype='integer' name='[DayOfWeek]' role='dimension' type='quantitative' />
+      <column caption='Education Level' datatype='string' name='[EducationLevel]' role='dimension' type='nominal' />
+      <column caption='Email Address' datatype='string' name='[EmailAddress]' role='dimension' type='nominal' />
+      <column caption='First Name' datatype='string' name='[FirstName]' role='dimension' type='nominal' />
+      <column caption='Full Name' datatype='string' name='[FullName]' role='dimension' type='nominal' />
+      <column caption='Home Owner' datatype='string' name='[HomeOwner]' role='dimension' type='nominal' />
+      <column caption='Last Name' datatype='string' name='[LastName]' role='dimension' type='nominal' />
+      <column caption='Marital Status' datatype='string' name='[MaritalStatus]' role='dimension' type='nominal' />
+      <column caption='Model Name' datatype='string' name='[ModelName]' role='dimension' type='nominal' />
+      <column caption='Month Name' datatype='string' name='[MonthName]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[Month]' role='dimension' type='quantitative' />
+      <column caption='Order Date' datatype='date' name='[OrderDate]' role='dimension' type='ordinal' />
+      <column caption='Order Line Item' datatype='integer' name='[OrderLineItem]' role='measure' type='quantitative' />
+      <column caption='Order Number' datatype='string' name='[OrderNumber]' role='dimension' type='nominal' />
+      <column caption='Order Quantity' datatype='integer' name='[OrderQuantity]' role='measure' type='quantitative' />
+      <column caption='Product Color' datatype='string' name='[ProductColor]' role='dimension' type='nominal' />
+      <column caption='Product Cost' datatype='real' name='[ProductCost]' role='measure' type='quantitative' />
+      <column caption='Product Description' datatype='string' name='[ProductDescription]' role='dimension' type='nominal' />
+      <column caption='ProductKey (Dim product.csv)' datatype='integer' name='[ProductKey (Dim_product.csv)]' role='dimension' type='ordinal' />
+      <column caption='ProductKey (Fact Returns.csv)' datatype='integer' name='[ProductKey (Fact_Returns.csv)]' role='dimension' type='ordinal' />
+      <column caption='Product Key' datatype='integer' name='[ProductKey]' role='dimension' type='ordinal' />
+      <column caption='Product Name' datatype='string' name='[ProductName]' role='dimension' type='nominal' />
+      <column caption='Product Price' datatype='real' name='[ProductPrice]' role='measure' type='quantitative' />
+      <column caption='Product SKU' datatype='string' name='[ProductSKU]' role='dimension' type='nominal' />
+      <column caption='Product Size' datatype='string' name='[ProductSize]' role='dimension' type='nominal' />
+      <column caption='Product Style' datatype='string' name='[ProductStyle]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[Quarter]' role='dimension' type='quantitative' />
+      <column caption='Return Date' datatype='date' name='[ReturnDate]' role='dimension' type='ordinal' />
+      <column caption='Return Quantity' datatype='integer' name='[ReturnQuantity]' role='measure' type='quantitative' />
+      <column caption='SalesTerritoryKey (Dim Territories.csv)' datatype='integer' name='[SalesTerritoryKey (Dim_Territories.csv)]' role='dimension' type='ordinal' />
+      <column caption='SalesTerritoryKey (Fact Returns.csv)' datatype='integer' name='[SalesTerritoryKey (Fact_Returns.csv)]' role='dimension' type='ordinal' />
+      <column caption='Sales Territory Key' datatype='integer' name='[SalesTerritoryKey]' role='dimension' type='ordinal' />
+      <column caption='Stock Date' datatype='datetime' name='[StockDate]' role='dimension' type='ordinal' />
+      <column caption='Subcategory Name' datatype='string' name='[SubcategoryName]' role='dimension' type='nominal' />
+      <column caption='Total Children' datatype='integer' name='[TotalChildren]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[Year]' role='dimension' type='quantitative' />
+      <column caption='Dim_Calendar.csv' datatype='table' name='[__tableau_internal_object_id__].[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]' role='measure' type='quantitative' />
+      <column caption='Dim_Customer.csv' datatype='table' name='[__tableau_internal_object_id__].[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]' role='measure' type='quantitative' />
+      <column caption='Dim_Territories.csv' datatype='table' name='[__tableau_internal_object_id__].[Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526]' role='measure' type='quantitative' />
+      <column caption='Dim_product.csv' datatype='table' name='[__tableau_internal_object_id__].[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]' role='measure' type='quantitative' />
+      <column caption='Fact_Returns.csv' datatype='table' name='[__tableau_internal_object_id__].[Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A]' role='measure' type='quantitative' />
+      <column caption='Fact_Sales.csv' datatype='table' name='[__tableau_internal_object_id__].[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]' role='measure' type='quantitative' />
+      <extract _.fcp.VConnDownstreamExtractsWithWarnings.true...user-specific='false' count='-1' enabled='false' object-id='' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname='/var/folders/4w/n66lygrd67scxk9mkgl3xflw0000gn/T/tableau-temp/#TableauTemp_1oi54oi0p037sb1cmngbi0gr0y5u.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='08/03/2026 08:39:19 AM' username='tableau_internal_user'>
+          <relation type='collection'>
+            <relation name='Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C' table='[Extract].[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]' type='table' />
+            <relation name='Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891' table='[Extract].[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]' type='table' />
+            <relation name='Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A' table='[Extract].[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]' type='table' />
+            <relation name='Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526' table='[Extract].[Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526]' type='table' />
+            <relation name='Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0' table='[Extract].[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]' type='table' />
+            <relation name='Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A' table='[Extract].[Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A]' type='table' />
+          </relation>
+          <cols>
+            <map key='[AnnualIncome]' value='[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A].[AnnualIncome]' />
+            <map key='[BirthDate]' value='[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A].[BirthDate]' />
+            <map key='[Continent]' value='[Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526].[Continent]' />
+            <map key='[Country]' value='[Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526].[Country]' />
+            <map key='[CustomerKey (Dim_Customer.csv)]' value='[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A].[CustomerKey]' />
+            <map key='[CustomerKey]' value='[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C].[CustomerKey]' />
+            <map key='[Date]' value='[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891].[Date]' />
+            <map key='[DayName]' value='[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891].[DayName]' />
+            <map key='[DayOfWeek]' value='[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891].[DayOfWeek]' />
+            <map key='[EducationLevel]' value='[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A].[EducationLevel]' />
+            <map key='[EmailAddress]' value='[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A].[EmailAddress]' />
+            <map key='[F12]' value='[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0].[F12]' />
+            <map key='[FirstName]' value='[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A].[FirstName]' />
+            <map key='[FullName]' value='[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A].[FullName]' />
+            <map key='[Gender]' value='[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A].[Gender]' />
+            <map key='[HomeOwner]' value='[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A].[HomeOwner]' />
+            <map key='[LastName]' value='[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A].[LastName]' />
+            <map key='[MaritalStatus]' value='[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A].[MaritalStatus]' />
+            <map key='[ModelName]' value='[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0].[ModelName]' />
+            <map key='[MonthName]' value='[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891].[MonthName]' />
+            <map key='[Month]' value='[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891].[Month]' />
+            <map key='[Occupation]' value='[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A].[Occupation]' />
+            <map key='[OrderDate]' value='[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C].[OrderDate]' />
+            <map key='[OrderLineItem]' value='[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C].[OrderLineItem]' />
+            <map key='[OrderNumber]' value='[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C].[OrderNumber]' />
+            <map key='[OrderQuantity]' value='[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C].[OrderQuantity]' />
+            <map key='[Prefix]' value='[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A].[Prefix]' />
+            <map key='[ProductColor]' value='[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0].[ProductColor]' />
+            <map key='[ProductCost]' value='[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0].[ProductCost]' />
+            <map key='[ProductDescription]' value='[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0].[ProductDescription]' />
+            <map key='[ProductKey (Dim_product.csv)]' value='[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0].[ProductKey]' />
+            <map key='[ProductKey (Fact_Returns.csv)]' value='[Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A].[ProductKey]' />
+            <map key='[ProductKey]' value='[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C].[ProductKey]' />
+            <map key='[ProductName]' value='[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0].[ProductName]' />
+            <map key='[ProductPrice]' value='[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0].[ProductPrice]' />
+            <map key='[ProductSKU]' value='[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0].[ProductSKU]' />
+            <map key='[ProductSize]' value='[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0].[ProductSize]' />
+            <map key='[ProductStyle]' value='[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0].[ProductStyle]' />
+            <map key='[Quarter]' value='[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891].[Quarter]' />
+            <map key='[Region]' value='[Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526].[Region]' />
+            <map key='[ReturnDate]' value='[Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A].[ReturnDate]' />
+            <map key='[ReturnQuantity]' value='[Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A].[ReturnQuantity]' />
+            <map key='[SalesTerritoryKey (Dim_Territories.csv)]' value='[Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526].[SalesTerritoryKey]' />
+            <map key='[SalesTerritoryKey (Fact_Returns.csv)]' value='[Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A].[SalesTerritoryKey]' />
+            <map key='[SalesTerritoryKey]' value='[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C].[SalesTerritoryKey]' />
+            <map key='[StockDate]' value='[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C].[StockDate]' />
+            <map key='[SubcategoryName]' value='[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0].[SubcategoryName]' />
+            <map key='[TotalChildren]' value='[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A].[TotalChildren]' />
+            <map key='[Year]' value='[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891].[Year]' />
+          </cols>
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>OrderDate</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[OrderDate]</local-name>
+              <parent-name>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</parent-name>
+              <remote-alias>OrderDate</remote-alias>
+              <ordinal>0</ordinal>
+              <family>Fact_Sales.csv</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>1329</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>StockDate</remote-name>
+              <remote-type>135</remote-type>
+              <local-name>[StockDate]</local-name>
+              <parent-name>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</parent-name>
+              <remote-alias>StockDate</remote-alias>
+              <ordinal>1</ordinal>
+              <family>Fact_Sales.csv</family>
+              <local-type>datetime</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>1561</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>OrderNumber</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[OrderNumber]</local-name>
+              <parent-name>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</parent-name>
+              <remote-alias>OrderNumber</remote-alias>
+              <ordinal>2</ordinal>
+              <family>Fact_Sales.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>24403</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ProductKey</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[ProductKey]</local-name>
+              <parent-name>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</parent-name>
+              <remote-alias>ProductKey</remote-alias>
+              <ordinal>3</ordinal>
+              <family>Fact_Sales.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>212</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>CustomerKey</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[CustomerKey]</local-name>
+              <parent-name>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</parent-name>
+              <remote-alias>CustomerKey</remote-alias>
+              <ordinal>4</ordinal>
+              <family>Fact_Sales.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>17461</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>SalesTerritoryKey</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[SalesTerritoryKey]</local-name>
+              <parent-name>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</parent-name>
+              <remote-alias>SalesTerritoryKey</remote-alias>
+              <ordinal>5</ordinal>
+              <family>Fact_Sales.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>13</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>OrderLineItem</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[OrderLineItem]</local-name>
+              <parent-name>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</parent-name>
+              <remote-alias>OrderLineItem</remote-alias>
+              <ordinal>6</ordinal>
+              <family>Fact_Sales.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>10</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>OrderQuantity</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[OrderQuantity]</local-name>
+              <parent-name>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</parent-name>
+              <remote-alias>OrderQuantity</remote-alias>
+              <ordinal>7</ordinal>
+              <family>Fact_Sales.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Date</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[Date]</local-name>
+              <parent-name>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</parent-name>
+              <remote-alias>Date</remote-alias>
+              <ordinal>8</ordinal>
+              <family>Dim_Calendar.csv</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>912</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Month</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Month]</local-name>
+              <parent-name>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</parent-name>
+              <remote-alias>Month</remote-alias>
+              <ordinal>9</ordinal>
+              <family>Dim_Calendar.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>12</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Year</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Year]</local-name>
+              <parent-name>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</parent-name>
+              <remote-alias>Year</remote-alias>
+              <ordinal>10</ordinal>
+              <family>Dim_Calendar.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>MonthName</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[MonthName]</local-name>
+              <parent-name>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</parent-name>
+              <remote-alias>MonthName</remote-alias>
+              <ordinal>11</ordinal>
+              <family>Dim_Calendar.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>12</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Quarter</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Quarter]</local-name>
+              <parent-name>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</parent-name>
+              <remote-alias>Quarter</remote-alias>
+              <ordinal>12</ordinal>
+              <family>Dim_Calendar.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>DayOfWeek</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[DayOfWeek]</local-name>
+              <parent-name>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</parent-name>
+              <remote-alias>DayOfWeek</remote-alias>
+              <ordinal>13</ordinal>
+              <family>Dim_Calendar.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>7</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>DayName</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[DayName]</local-name>
+              <parent-name>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</parent-name>
+              <remote-alias>DayName</remote-alias>
+              <ordinal>14</ordinal>
+              <family>Dim_Calendar.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>7</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>CustomerKey</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[CustomerKey (Dim_Customer.csv)]</local-name>
+              <parent-name>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</parent-name>
+              <remote-alias>CustomerKey</remote-alias>
+              <ordinal>15</ordinal>
+              <family>Dim_Customer.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>18148</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Prefix</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Prefix]</local-name>
+              <parent-name>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</parent-name>
+              <remote-alias>Prefix</remote-alias>
+              <ordinal>16</ordinal>
+              <family>Dim_Customer.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>FirstName</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[FirstName]</local-name>
+              <parent-name>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</parent-name>
+              <remote-alias>FirstName</remote-alias>
+              <ordinal>17</ordinal>
+              <family>Dim_Customer.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1089</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>LastName</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[LastName]</local-name>
+              <parent-name>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</parent-name>
+              <remote-alias>LastName</remote-alias>
+              <ordinal>18</ordinal>
+              <family>Dim_Customer.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>335</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>FullName</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[FullName]</local-name>
+              <parent-name>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</parent-name>
+              <remote-alias>FullName</remote-alias>
+              <ordinal>19</ordinal>
+              <family>Dim_Customer.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>18148</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>BirthDate</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[BirthDate]</local-name>
+              <parent-name>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</parent-name>
+              <remote-alias>BirthDate</remote-alias>
+              <ordinal>20</ordinal>
+              <family>Dim_Customer.csv</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>6177</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>MaritalStatus</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[MaritalStatus]</local-name>
+              <parent-name>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</parent-name>
+              <remote-alias>MaritalStatus</remote-alias>
+              <ordinal>21</ordinal>
+              <family>Dim_Customer.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Gender</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Gender]</local-name>
+              <parent-name>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</parent-name>
+              <remote-alias>Gender</remote-alias>
+              <ordinal>22</ordinal>
+              <family>Dim_Customer.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>EmailAddress</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[EmailAddress]</local-name>
+              <parent-name>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</parent-name>
+              <remote-alias>EmailAddress</remote-alias>
+              <ordinal>23</ordinal>
+              <family>Dim_Customer.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>18148</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>AnnualIncome</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[AnnualIncome]</local-name>
+              <parent-name>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</parent-name>
+              <remote-alias>AnnualIncome</remote-alias>
+              <ordinal>24</ordinal>
+              <family>Dim_Customer.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>16</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>TotalChildren</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[TotalChildren]</local-name>
+              <parent-name>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</parent-name>
+              <remote-alias>TotalChildren</remote-alias>
+              <ordinal>25</ordinal>
+              <family>Dim_Customer.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>6</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>EducationLevel</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[EducationLevel]</local-name>
+              <parent-name>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</parent-name>
+              <remote-alias>EducationLevel</remote-alias>
+              <ordinal>26</ordinal>
+              <family>Dim_Customer.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>5</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Occupation</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Occupation]</local-name>
+              <parent-name>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</parent-name>
+              <remote-alias>Occupation</remote-alias>
+              <ordinal>27</ordinal>
+              <family>Dim_Customer.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>5</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>HomeOwner</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[HomeOwner]</local-name>
+              <parent-name>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</parent-name>
+              <remote-alias>HomeOwner</remote-alias>
+              <ordinal>28</ordinal>
+              <family>Dim_Customer.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>SalesTerritoryKey</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[SalesTerritoryKey (Dim_Territories.csv)]</local-name>
+              <parent-name>[Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526]</parent-name>
+              <remote-alias>SalesTerritoryKey</remote-alias>
+              <ordinal>29</ordinal>
+              <family>Dim_Territories.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>10</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Region</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Region]</local-name>
+              <parent-name>[Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526]</parent-name>
+              <remote-alias>Region</remote-alias>
+              <ordinal>30</ordinal>
+              <family>Dim_Territories.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>10</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Country</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Country]</local-name>
+              <parent-name>[Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526]</parent-name>
+              <remote-alias>Country</remote-alias>
+              <ordinal>31</ordinal>
+              <family>Dim_Territories.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>6</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Continent</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Continent]</local-name>
+              <parent-name>[Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526]</parent-name>
+              <remote-alias>Continent</remote-alias>
+              <ordinal>32</ordinal>
+              <family>Dim_Territories.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ProductKey</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[ProductKey (Dim_product.csv)]</local-name>
+              <parent-name>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</parent-name>
+              <remote-alias>ProductKey</remote-alias>
+              <ordinal>33</ordinal>
+              <family>Dim_product.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>293</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ProductSKU</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[ProductSKU]</local-name>
+              <parent-name>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</parent-name>
+              <remote-alias>ProductSKU</remote-alias>
+              <ordinal>34</ordinal>
+              <family>Dim_product.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>40</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ProductName</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[ProductName]</local-name>
+              <parent-name>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</parent-name>
+              <remote-alias>ProductName</remote-alias>
+              <ordinal>35</ordinal>
+              <family>Dim_product.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>46</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ModelName</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[ModelName]</local-name>
+              <parent-name>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</parent-name>
+              <remote-alias>ModelName</remote-alias>
+              <ordinal>36</ordinal>
+              <family>Dim_product.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>119</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ProductDescription</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[ProductDescription]</local-name>
+              <parent-name>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</parent-name>
+              <remote-alias>ProductDescription</remote-alias>
+              <ordinal>37</ordinal>
+              <family>Dim_product.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>115</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ProductColor</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[ProductColor]</local-name>
+              <parent-name>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</parent-name>
+              <remote-alias>ProductColor</remote-alias>
+              <ordinal>38</ordinal>
+              <family>Dim_product.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>11</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ProductSize</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[ProductSize]</local-name>
+              <parent-name>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</parent-name>
+              <remote-alias>ProductSize</remote-alias>
+              <ordinal>39</ordinal>
+              <family>Dim_product.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>20</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ProductStyle</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[ProductStyle]</local-name>
+              <parent-name>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</parent-name>
+              <remote-alias>ProductStyle</remote-alias>
+              <ordinal>40</ordinal>
+              <family>Dim_product.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ProductCost</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[ProductCost]</local-name>
+              <parent-name>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</parent-name>
+              <remote-alias>ProductCost</remote-alias>
+              <ordinal>41</ordinal>
+              <family>Dim_product.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>111</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ProductPrice</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[ProductPrice]</local-name>
+              <parent-name>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</parent-name>
+              <remote-alias>ProductPrice</remote-alias>
+              <ordinal>42</ordinal>
+              <family>Dim_product.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>107</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>SubcategoryName</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[SubcategoryName]</local-name>
+              <parent-name>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</parent-name>
+              <remote-alias>SubcategoryName</remote-alias>
+              <ordinal>43</ordinal>
+              <family>Dim_product.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>37</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>F12</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[F12]</local-name>
+              <parent-name>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</parent-name>
+              <remote-alias>F12</remote-alias>
+              <ordinal>44</ordinal>
+              <family>Dim_product.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ReturnDate</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[ReturnDate]</local-name>
+              <parent-name>[Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A]</parent-name>
+              <remote-alias>ReturnDate</remote-alias>
+              <ordinal>45</ordinal>
+              <family>Fact_Returns.csv</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>449</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>SalesTerritoryKey</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[SalesTerritoryKey (Fact_Returns.csv)]</local-name>
+              <parent-name>[Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A]</parent-name>
+              <remote-alias>SalesTerritoryKey</remote-alias>
+              <ordinal>46</ordinal>
+              <family>Fact_Returns.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>8</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ProductKey</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[ProductKey (Fact_Returns.csv)]</local-name>
+              <parent-name>[Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A]</parent-name>
+              <remote-alias>ProductKey</remote-alias>
+              <ordinal>47</ordinal>
+              <family>Fact_Returns.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>117</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ReturnQuantity</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[ReturnQuantity]</local-name>
+              <parent-name>[Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A]</parent-name>
+              <remote-alias>ReturnQuantity</remote-alias>
+              <ordinal>48</ordinal>
+              <family>Fact_Returns.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;India&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='Dim_Calendar.csv' id='Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891'>
+            <properties context=''>
+              <relation connection='textscan.06vdslr1r7rgiw1dn29450nczwr1' name='Dim_Calendar.csv' table='[Dim_Calendar#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_IN' separator=','>
+                  <column datatype='date' name='Date' ordinal='0' />
+                  <column datatype='integer' name='Month' ordinal='1' />
+                  <column datatype='integer' name='Year' ordinal='2' />
+                  <column datatype='string' name='MonthName' ordinal='3' />
+                  <column datatype='integer' name='Quarter' ordinal='4' />
+                  <column datatype='integer' name='DayOfWeek' ordinal='5' />
+                  <column datatype='string' name='DayName' ordinal='6' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891' table='[Extract].[Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891]' type='table' />
+            </properties>
+          </object>
+          <object caption='Dim_Customer.csv' id='Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A'>
+            <properties context=''>
+              <relation connection='textscan.06vdslr1r7rgiw1dn29450nczwr1' name='Dim_Customer.csv' table='[Dim_Customer#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_IN' separator=','>
+                  <column datatype='integer' name='CustomerKey' ordinal='0' />
+                  <column datatype='string' name='Prefix' ordinal='1' />
+                  <column datatype='string' name='FirstName' ordinal='2' />
+                  <column datatype='string' name='LastName' ordinal='3' />
+                  <column datatype='string' name='FullName' ordinal='4' />
+                  <column datatype='date' name='BirthDate' ordinal='5' />
+                  <column datatype='string' name='MaritalStatus' ordinal='6' />
+                  <column datatype='string' name='Gender' ordinal='7' />
+                  <column datatype='string' name='EmailAddress' ordinal='8' />
+                  <column datatype='string' name='AnnualIncome' ordinal='9' />
+                  <column datatype='integer' name='TotalChildren' ordinal='10' />
+                  <column datatype='string' name='EducationLevel' ordinal='11' />
+                  <column datatype='string' name='Occupation' ordinal='12' />
+                  <column datatype='string' name='HomeOwner' ordinal='13' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A' table='[Extract].[Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A]' type='table' />
+            </properties>
+          </object>
+          <object caption='Dim_Territories.csv' id='Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526'>
+            <properties context=''>
+              <relation connection='textscan.06vdslr1r7rgiw1dn29450nczwr1' name='Dim_Territories.csv' table='[Dim_Territories#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_IN' separator=','>
+                  <column datatype='integer' name='SalesTerritoryKey' ordinal='0' />
+                  <column datatype='string' name='Region' ordinal='1' />
+                  <column datatype='string' name='Country' ordinal='2' />
+                  <column datatype='string' name='Continent' ordinal='3' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526' table='[Extract].[Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526]' type='table' />
+            </properties>
+          </object>
+          <object caption='Dim_product.csv' id='Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0'>
+            <properties context=''>
+              <relation connection='textscan.06vdslr1r7rgiw1dn29450nczwr1' name='Dim_product.csv' table='[Dim_product#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_IN' separator=','>
+                  <column datatype='integer' name='ProductKey' ordinal='0' />
+                  <column datatype='string' name='ProductSKU' ordinal='1' />
+                  <column datatype='string' name='ProductName' ordinal='2' />
+                  <column datatype='string' name='ModelName' ordinal='3' />
+                  <column datatype='string' name='ProductDescription' ordinal='4' />
+                  <column datatype='string' name='ProductColor' ordinal='5' />
+                  <column datatype='string' name='ProductSize' ordinal='6' />
+                  <column datatype='string' name='ProductStyle' ordinal='7' />
+                  <column datatype='real' name='ProductCost' ordinal='8' />
+                  <column datatype='real' name='ProductPrice' ordinal='9' />
+                  <column datatype='string' name='SubcategoryName' ordinal='10' />
+                  <column datatype='string' name='F12' ordinal='11' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0' table='[Extract].[Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0]' type='table' />
+            </properties>
+          </object>
+          <object caption='Fact_Returns.csv' id='Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A'>
+            <properties context=''>
+              <relation connection='textscan.06vdslr1r7rgiw1dn29450nczwr1' name='Fact_Returns.csv' table='[Fact_Returns#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_IN' separator=','>
+                  <column datatype='date' name='ReturnDate' ordinal='0' />
+                  <column datatype='integer' name='SalesTerritoryKey' ordinal='1' />
+                  <column datatype='integer' name='ProductKey' ordinal='2' />
+                  <column datatype='integer' name='ReturnQuantity' ordinal='3' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A' table='[Extract].[Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A]' type='table' />
+            </properties>
+          </object>
+          <object caption='Fact_Sales.csv' id='Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C'>
+            <properties context=''>
+              <relation connection='textscan.06vdslr1r7rgiw1dn29450nczwr1' name='Fact_Sales.csv' table='[Fact_Sales#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_IN' separator=','>
+                  <column datatype='date' name='OrderDate' ordinal='0' />
+                  <column datatype='datetime' name='StockDate' ordinal='1' />
+                  <column datatype='string' name='OrderNumber' ordinal='2' />
+                  <column datatype='integer' name='ProductKey' ordinal='3' />
+                  <column datatype='integer' name='CustomerKey' ordinal='4' />
+                  <column datatype='integer' name='SalesTerritoryKey' ordinal='5' />
+                  <column datatype='integer' name='OrderLineItem' ordinal='6' />
+                  <column datatype='integer' name='OrderQuantity' ordinal='7' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C' table='[Extract].[Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C]' type='table' />
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='>
+              <expression op='[OrderDate]' />
+              <expression op='[Date]' />
+            </expression>
+            <first-end-point object-id='Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C' />
+            <second-end-point object-id='Dim_Calendar.csv_FB1E5F94B0564090BBE1F11B36301891' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[CustomerKey]' />
+              <expression op='[CustomerKey (Dim_Customer.csv)]' />
+            </expression>
+            <first-end-point object-id='Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C' />
+            <second-end-point object-id='Dim_Customer.csv_E75CA1D109C1475A9673377BADCE824A' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[SalesTerritoryKey]' />
+              <expression op='[SalesTerritoryKey (Dim_Territories.csv)]' />
+            </expression>
+            <first-end-point object-id='Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C' />
+            <second-end-point object-id='Dim_Territories.csv_DDC23A7373024179A4888D8152AA5526' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[ProductKey]' />
+              <expression op='[ProductKey (Dim_product.csv)]' />
+            </expression>
+            <first-end-point object-id='Fact_Sales.csv_1EE15B357A3248C89AAF76D746E1E12C' />
+            <second-end-point object-id='Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[ProductKey (Dim_product.csv)]' />
+              <expression op='[ProductKey (Fact_Returns.csv)]' />
+            </expression>
+            <first-end-point object-id='Dim_product.csv_52967526F19A4A7E860A1412C6BFA1E0' />
+            <second-end-point object-id='Fact_Returns.csv_0EFCE1AF93754B268925E86BCC73AC8A' />
+          </relationship>
+        </relationships>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Regional Sales'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Fact_Sales+' name='federated.0sxrvqr0shkk3d1fym9z311cbrew' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0sxrvqr0shkk3d1fym9z311cbrew'>
+            <column datatype='string' name='[Country]' role='dimension' semantic-role='[Country].[ISO3166_2]' type='nominal' />
+            <column caption='Order Quantity' datatype='integer' name='[OrderQuantity]' role='measure' type='quantitative' />
+            <column-instance column='[Country]' derivation='None' name='[none:Country:nk]' pivot='key' type='nominal' />
+            <column-instance column='[OrderQuantity]' derivation='Sum' name='[sum:OrderQuantity:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort='[federated.0sxrvqr0shkk3d1fym9z311cbrew].[none:Country:nk]' direction='DESC' is-on-innermost-dimension='true' measure-to-sort-by='[federated.0sxrvqr0shkk3d1fym9z311cbrew].[sum:OrderQuantity:qk]' shelf='rows' />
+          </shelf-sorts>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+          </pane>
+        </panes>
+        <rows>[federated.0sxrvqr0shkk3d1fym9z311cbrew].[none:Country:nk]</rows>
+        <cols>[federated.0sxrvqr0shkk3d1fym9z311cbrew].[sum:OrderQuantity:qk]</cols>
+      </table>
+      <simple-id uuid='{3AC0422B-2474-4FDD-81A9-5E868E0B85EF}' />
+    </worksheet>
+    <worksheet name='Return Breakdown'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Fact_Sales+' name='federated.0sxrvqr0shkk3d1fym9z311cbrew' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0sxrvqr0shkk3d1fym9z311cbrew'>
+            <column caption='Product Name' datatype='string' name='[ProductName]' role='dimension' type='nominal' />
+            <column caption='Return Quantity' datatype='integer' name='[ReturnQuantity]' role='measure' type='quantitative' />
+            <column-instance column='[ProductName]' derivation='None' name='[none:ProductName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ReturnQuantity]' derivation='Sum' name='[sum:ReturnQuantity:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0sxrvqr0shkk3d1fym9z311cbrew].[none:ProductName:nk]</rows>
+        <cols>[federated.0sxrvqr0shkk3d1fym9z311cbrew].[sum:ReturnQuantity:qk]</cols>
+      </table>
+      <simple-id uuid='{7A4AFF6A-A7AF-44A1-AD7C-1F5F3809C78A}' />
+    </worksheet>
+    <worksheet name='Sales Trend'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Fact_Sales+' name='federated.0sxrvqr0shkk3d1fym9z311cbrew' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0sxrvqr0shkk3d1fym9z311cbrew'>
+            <column datatype='date' name='[Date]' role='dimension' type='ordinal' />
+            <column caption='Order Quantity' datatype='integer' name='[OrderQuantity]' role='measure' type='quantitative' />
+            <column-instance column='[OrderQuantity]' derivation='Sum' name='[sum:OrderQuantity:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Date]' derivation='Month-Trunc' name='[tmn:Date:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='width' field='[federated.0sxrvqr0shkk3d1fym9z311cbrew].[sum:OrderQuantity:qk]' value='72' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-color' value='#f17b79' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0sxrvqr0shkk3d1fym9z311cbrew].[sum:OrderQuantity:qk]</rows>
+        <cols>[federated.0sxrvqr0shkk3d1fym9z311cbrew].[tmn:Date:qk]</cols>
+      </table>
+      <simple-id uuid='{4A5A6B3B-68D5-423C-AE3F-75EE37D11C70}' />
+    </worksheet>
+    <worksheet name='Top Products'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Fact_Sales+' name='federated.0sxrvqr0shkk3d1fym9z311cbrew' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0sxrvqr0shkk3d1fym9z311cbrew'>
+            <column caption='Order Quantity' datatype='integer' name='[OrderQuantity]' role='measure' type='quantitative' />
+            <column caption='Subcategory Name' datatype='string' name='[SubcategoryName]' role='dimension' type='nominal' />
+            <column-instance column='[SubcategoryName]' derivation='None' name='[none:SubcategoryName:nk]' pivot='key' type='nominal' />
+            <column-instance column='[OrderQuantity]' derivation='Sum' name='[sum:OrderQuantity:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <manual-sort column='[federated.0sxrvqr0shkk3d1fym9z311cbrew].[none:SubcategoryName:nk]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;Tires and Tubes&quot;</bucket>
+              <bucket>&quot;Bottles and Cages&quot;</bucket>
+              <bucket>&quot;Road Bikes&quot;</bucket>
+              <bucket>&quot;Helmets&quot;</bucket>
+              <bucket>&quot;Mountain Bikes&quot;</bucket>
+              <bucket>&quot;Caps&quot;</bucket>
+              <bucket>&quot;Fenders&quot;</bucket>
+              <bucket>&quot;Jerseys&quot;</bucket>
+              <bucket>&quot;Gloves&quot;</bucket>
+              <bucket>&quot;Touring Bikes&quot;</bucket>
+              <bucket>&quot;Cleaners&quot;</bucket>
+              <bucket>&quot;Socks&quot;</bucket>
+              <bucket>&quot;Shorts&quot;</bucket>
+              <bucket>&quot;Hydration Packs&quot;</bucket>
+              <bucket>&quot;Vests&quot;</bucket>
+              <bucket>&quot;120.0&quot;</bucket>
+              <bucket>&quot;Bike Stands&quot;</bucket>
+              <bucket>&quot;Wheels&quot;</bucket>
+              <bucket>&quot;Touring Frames&quot;</bucket>
+              <bucket>&quot;Tights&quot;</bucket>
+              <bucket>&quot;Saddles&quot;</bucket>
+              <bucket>&quot;Road Frames&quot;</bucket>
+              <bucket>&quot;Pumps&quot;</bucket>
+              <bucket>&quot;Pedals&quot;</bucket>
+              <bucket>&quot;Panniers&quot;</bucket>
+              <bucket>&quot;Mountain Frames&quot;</bucket>
+              <bucket>&quot;Locks&quot;</bucket>
+              <bucket>&quot;Lights&quot;</bucket>
+              <bucket>&quot;Headsets&quot;</bucket>
+              <bucket>&quot;Handlebars&quot;</bucket>
+              <bucket>&quot;Forks&quot;</bucket>
+              <bucket>&quot;Derailleurs&quot;</bucket>
+              <bucket>&quot;Cranksets&quot;</bucket>
+              <bucket>&quot;Chains&quot;</bucket>
+              <bucket>&quot;Brakes&quot;</bucket>
+              <bucket>&quot;Bottom Brackets&quot;</bucket>
+              <bucket>&quot;Bib-Shorts&quot;</bucket>
+              <bucket>%all%</bucket>
+            </dictionary>
+          </manual-sort>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-color' value='#8cd17d' />
+                <format attr='mark-labels-cull' value='false' />
+                <format attr='mark-labels-mode' value='range' />
+                <format attr='mark-labels-range-scope' value='table' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0sxrvqr0shkk3d1fym9z311cbrew].[none:SubcategoryName:nk]</rows>
+        <cols>[federated.0sxrvqr0shkk3d1fym9z311cbrew].[sum:OrderQuantity:qk]</cols>
+      </table>
+      <simple-id uuid='{88A791F4-DB45-4090-8761-25073F4C815C}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard enable-sort-zone-taborder='true' name='Executive Sales &amp; Returns Analytics'>
+      <style />
+      <size sizing-mode='automatic' />
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='49004' id='3' name='Top Products' w='47498' x='635' y='996'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='30013' id='5' name='Regional Sales' w='51232' x='48133' y='996'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='67995' id='7' name='Return Breakdown' w='51232' x='48133' y='31009'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='49004' id='6' name='Sales Trend' w='47498' x='635' y='50000'>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='1150' minheight='1150' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='9' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98008' id='8' param='vert' type-v2='layout-flow' w='98730' x='635' y='996'>
+                <zone fixed-size='280' h='49004' id='3' is-fixed='true' name='Top Products' w='47498' x='635' y='996'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='232' h='30013' id='5' is-fixed='true' name='Regional Sales' w='51232' x='48133' y='996'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='67995' id='7' is-fixed='true' name='Return Breakdown' w='51232' x='48133' y='31009'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='49004' id='6' is-fixed='true' name='Sales Trend' w='47498' x='635' y='50000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{6C1AA66C-CC26-4827-98A6-98D014A042B7}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' name='Top Products'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{B51DEE34-1279-47B9-880A-4B0BB0C27804}' />
+    </window>
+    <window class='worksheet' name='Regional Sales'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{987B7821-7143-494D-B7BF-036BF3DDBACC}' />
+    </window>
+    <window class='worksheet' name='Return Breakdown'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{3B3AF043-2FF4-4E35-B81C-24E408F92E49}' />
+    </window>
+    <window class='worksheet' name='Sales Trend'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{7C582EE7-486A-4B31-89FD-0144DE6491B4}' />
+    </window>
+    <window class='dashboard' maximized='true' name='Executive Sales &amp; Returns Analytics'>
+      <viewpoints>
+        <viewpoint name='Regional Sales' />
+        <viewpoint name='Return Breakdown' />
+        <viewpoint name='Sales Trend'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Top Products'>
+          <zoom type='fit-width' />
+        </viewpoint>
+      </viewpoints>
+      <active id='6' />
+      <simple-id uuid='{D79A22D9-3850-402E-B8EF-94FC1AA7BA4D}' />
+    </window>
+  </windows>
+</workbook>

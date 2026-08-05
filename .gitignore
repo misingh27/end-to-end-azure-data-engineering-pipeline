@@ -1,0 +1,8 @@
+# Sensitive Data & Keys
+*.env
+*.json_keys
+azure_secret*
+
+# System files
+.DS_Store
+
