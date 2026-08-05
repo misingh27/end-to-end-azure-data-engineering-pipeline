@@ -32,32 +32,8 @@ An end-to-end cloud data engineering pipeline built on Microsoft Azure using the
 
 ## Repository Structure
 
-End-to-End-Azure-Data-Engineering-Project/
-│
-├── README.md                           <-- Project Overview & Documentation
-├── .gitignore                          <-- Excludes Sensitive Credentials & Cache
-├── requirements.txt                    <-- Python/PySpark Dependencies
-│
-├── adf/                                <-- ADF Pipeline JSON Definitions
-│   ├── linked_services/                <-- HTTP & ADLS Gen2 Service Connections
-│   └── pipelines/                      <-- Dynamic Copy Data Ingestion Pipelines
-│
-├── data/                               <-- Sample Datasets
-│   ├── raw/                            <-- Truncated Raw CSVs (Bronze inputs)
-│   └── curated/                        <-- Processed Star Schema Data (Gold outputs)
-│
-├── notebooks/                          <-- Databricks PySpark Notebooks
-│   ├── 01_bronze_to_silver.ipynb       <-- Data Cleansing & Type Casting
-│   ├── 02_silver_to_gold.ipynb         <-- Aggregations & Star Schema Construction
-│   └── 03_data_quality_validation.ipynb<-- Referential Integrity & Null Audits
-│
-├── Tableau/                            <-- Tableau Reports & Visuals
-│   ├── AdventureWorks_Executive.pbix   <-- Tableau Report File
-│   └── dashboard_preview.png           <-- Dashboard Screenshot
-│
-└── docs/                               <-- Diagrams & Schemas
-    ├── architecture_diagram.png        <-- Pipeline Flow Chart
-    └── star_schema_model.png           <-- Tableau Data Model View
+<img width="1051" height="1008" alt="Gemini_Generated_Image_axw11zaxw11zaxw1" src="https://github.com/user-attachments/assets/c1530d8e-1797-459b-a29d-265a14e972ee" />
+
 
 ---
 
