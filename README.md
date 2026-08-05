@@ -80,4 +80,4 @@ Key Business Insights Delivered:
    * Run 01_bronze_to_silver.ipynb followed by 02_silver_to_gold.ipynb.
 
 4. Tableau Reporting:
-   * Open /powerbi/AdventureWorks_Executive.pbix in Tableau Desktop and update the file/source path to point to your Gold directory.
+   * Open /Tableau/AdventureWorks_Executive.pbix in Tableau Desktop and update the file/source path to point to your Gold directory.
