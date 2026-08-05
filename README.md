@@ -80,7 +80,7 @@ End-to-End-Azure-Data-Engineering-Project/
 
 ## Business Intelligence & Key Insights
 
-![Tableau Dashboard](Tableau/Final_Dashbpard.twb)
+![Tableau Dashboard](Tableau/.~Book1__52822.twbr)
 
 Key Business Insights Delivered:
 1. Sales Acceleration: Identified an inflection point where monthly order volume surged significantly, expanding from early baseline levels to over 8,000+ units per month.
