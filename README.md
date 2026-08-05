@@ -15,24 +15,9 @@ An end-to-end cloud data engineering pipeline built on Microsoft Azure using the
 
 ## End-to-End Pipeline Architecture
 
-[ HTTP REST API / GitHub ]
-       │
-       ▼ (Azure Data Factory - Linked Services & Dynamic Copy Pipelines)
-┌─────────────────────────────────────────────────────────────────┐
-│                    Azure Data Lake Storage Gen2                 │
-│                                                                 │
-│   ┌──────────────────┐    ┌──────────────────┐    ┌───────────┐ │
-│   │  Bronze Layer    │ ─► │   Silver Layer   │ ─► │Gold Layer │ │
-│   │  (Raw Ingestion) │    │  (Cleansed/Joined│    │(Aggregated│ │
-│   └──────────────────┘    └──────────────────┘    └───────────┘ │
-└─────────────────────────────────────────────────────────────────┘
-                               │ (PySpark Transformations)
-                               ▼
-                   [ Azure Databricks Cluster ]
-                               │
-                               ▼
-                       [ Tableau Desktop ]
-                     (Star Schema Reporting)
+<img width="1408" height="768" alt="Gemini_Generated_Image_gj0n3jgj0n3jgj0n" src="https://github.com/user-attachments/assets/9b1c6154-659c-4d66-b986-7d7c377f91f2" />
+
+
 
 ---
 
